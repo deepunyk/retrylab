@@ -1,0 +1,98 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --surface: #fbfaf7;
+  --panel: #ffffff;
+  --ink: #1b1c1f;
+  --ink-2: #55575e;
+  --ink-3: #85878d;
+  --rule: #e2dfd6;
+  --rule-strong: #cbc7bb;
+  --grid: #ece9e1;
+  --field: #f4f2ec;
+  --chip: #ebe8e0;
+
+  /* Series: validated as an adjacent stack (ok/429/503/timeout) on --surface. */
+  --s-ok: #00a383;
+  --s-429: #e8a100;
+  --s-503: #e5484d;
+  --s-to: #6a4ce2;
+  --queue: #2a6fdb;
+  --good: #0a7d24;
+  --good-bg: #e5f3e7;
+  --bad: #b4232a;
+
+  --sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --radius: 10px;
+
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101114;
+    --surface: #15161a;
+    --panel: #1a1b20;
+    --ink: #ecebe6;
+    --ink-2: #a9aab0;
+    --ink-3: #7c7e85;
+    --rule: #2a2b31;
+    --rule-strong: #3a3b42;
+    --grid: #23242a;
+    --field: #22232a;
+    --chip: #24252c;
+
+    --s-ok: #00a888;
+    --s-429: #c98f14;
+    --s-503: #e0405a;
+    --s-to: #9887ef;
+    --queue: #5b9cf0;
+    --good: #4cc865;
+    --good-bg: #173320;
+    --bad: #f0707a;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--queue);
+  outline-offset: 2px;
+}

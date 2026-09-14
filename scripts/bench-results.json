@@ -1,0 +1,907 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "policyNames": {
+    "none": "none",
+    "immediate": "immediate",
+    "fixed": "fixed 1000 ms",
+    "exponential": "exponential (base 100 ms, cap 30 s)",
+    "fullJitter": "full-jitter (base 100 ms, cap 30 s)",
+    "decorrelatedJitter": "decorrelated-jitter (base 100 ms, cap 30 s)"
+  },
+  "sections": [
+    {
+      "id": "a1",
+      "title": "Retry policies through a 20 s outage, queue limit 2000 (a full queue is ~3.5 s of waiting, longer than the 2 s timeout)",
+      "base": {
+        "clients": 200,
+        "jobsPerSecond": 400,
+        "client": {
+          "policy": {
+            "kind": "exponential",
+            "base": 100,
+            "cap": 30000
+          },
+          "maxAttempts": 8,
+          "honorRetryAfter": false,
+          "retryBudget": null,
+          "timeout": 2000
+        },
+        "server": {
+          "concurrency": 40,
+          "serviceTime": 70,
+          "queueLimit": 2000,
+          "rateLimit": null,
+          "retryAfter": 1000,
+          "outage": {
+            "start": 30000,
+            "duration": 20000
+          }
+        },
+        "duration": 120000,
+        "bucket": 1000,
+        "seed": 1
+      },
+      "rows": [
+        {
+          "label": "none (no retries)",
+          "overrides": {
+            "client.policy": {
+              "kind": "none"
+            },
+            "server.queueLimit": 2000
+          },
+          "seeds": 10,
+          "amplification": 1,
+          "peakLoadFactor": 1.1407481720040227,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 400.35916666666674
+        },
+        {
+          "label": "immediate",
+          "overrides": {
+            "client.policy": {
+              "kind": "immediate"
+            },
+            "server.queueLimit": 2000
+          },
+          "seeds": 10,
+          "amplification": 2.162890618091502,
+          "peakLoadFactor": 8.69998343009512,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 865.9466666666665
+        },
+        {
+          "label": "fixed 1 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "fixed",
+              "base": 1000
+            },
+            "server.queueLimit": 2000
+          },
+          "seeds": 10,
+          "amplification": 5.823993692650024,
+          "peakLoadFactor": 8.982644760062076,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 27.98053015664853,
+          "abandonedPct": 63.78049726749278,
+          "p50": 57.18539808528517,
+          "p99": 7726.936550458549,
+          "wastedWorkPct": 74.25368650805105,
+          "sentPerSecond": 2330.7383333333337
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "server.queueLimit": 2000
+          },
+          "seeds": 10,
+          "amplification": 5.862659138379746,
+          "peakLoadFactor": 8.45769758629493,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.206450451433945,
+          "abandonedPct": 58.809698688860394,
+          "p50": 57.803871765775924,
+          "p99": 13777.579392726333,
+          "wastedWorkPct": 74.08074378968608,
+          "sentPerSecond": 2345.858333333333
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "server.queueLimit": 2000
+          },
+          "seeds": 10,
+          "amplification": 5.954858312377869,
+          "peakLoadFactor": 8.775494204261523,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.681574386964975,
+          "abandonedPct": 63.68676075579892,
+          "p50": 59.33864854866939,
+          "p99": 8753.300261922488,
+          "wastedWorkPct": 73.66737007303198,
+          "sentPerSecond": 2383.6450000000004
+        },
+        {
+          "label": "decorrelated jitter 100 ms, cap 30 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "decorrelated-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "server.queueLimit": 2000
+          },
+          "seeds": 10,
+          "amplification": 5.873066925643143,
+          "peakLoadFactor": 8.50529219389443,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.23108127039942,
+          "abandonedPct": 62.01317035061918,
+          "p50": 57.95199735441768,
+          "p99": 8873.526667615439,
+          "wastedWorkPct": 74.0372666050765,
+          "sentPerSecond": 2351.6758333333332
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "title": "Retry policies through a 20 s outage, queue limit 1000 (a full queue is ~1.75 s of waiting, shorter than the 2 s timeout)",
+      "base": {
+        "clients": 200,
+        "jobsPerSecond": 400,
+        "client": {
+          "policy": {
+            "kind": "exponential",
+            "base": 100,
+            "cap": 30000
+          },
+          "maxAttempts": 8,
+          "honorRetryAfter": false,
+          "retryBudget": null,
+          "timeout": 2000
+        },
+        "server": {
+          "concurrency": 40,
+          "serviceTime": 70,
+          "queueLimit": 1000,
+          "rateLimit": null,
+          "retryAfter": 1000,
+          "outage": {
+            "start": 30000,
+            "duration": 20000
+          }
+        },
+        "duration": 120000,
+        "bucket": 1000,
+        "seed": 1
+      },
+      "rows": [
+        {
+          "label": "none (no retries)",
+          "overrides": {
+            "client.policy": {
+              "kind": "none"
+            },
+            "server.queueLimit": 1000
+          },
+          "seeds": 10,
+          "amplification": 1,
+          "peakLoadFactor": 1.1407481720040227,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 400.35916666666674
+        },
+        {
+          "label": "immediate",
+          "overrides": {
+            "client.policy": {
+              "kind": "immediate"
+            },
+            "server.queueLimit": 1000
+          },
+          "seeds": 10,
+          "amplification": 2.162890618091502,
+          "peakLoadFactor": 8.69998343009512,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 865.9466666666665
+        },
+        {
+          "label": "fixed 1 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "fixed",
+              "base": 1000
+            },
+            "server.queueLimit": 1000
+          },
+          "seeds": 10,
+          "amplification": 2.0839699193887897,
+          "peakLoadFactor": 8.092667698178555,
+          "recoveryTime": 12200,
+          "recoveredRuns": 10,
+          "completedPct": 87.89781129862737,
+          "abandonedPct": 12.048064111179198,
+          "p50": 65.50302275034392,
+          "p99": 7813.28782894974,
+          "wastedWorkPct": 0.9855351974895676,
+          "sentPerSecond": 834.0916666666666
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "server.queueLimit": 1000
+          },
+          "seeds": 10,
+          "amplification": 2.221871126553799,
+          "peakLoadFactor": 8.146467346766753,
+          "recoveryTime": 17100,
+          "recoveredRuns": 10,
+          "completedPct": 89.54483849400533,
+          "abandonedPct": 10.393051849780075,
+          "p50": 74.55077277250493,
+          "p99": 14539.205425437172,
+          "wastedWorkPct": 2.1486198335442266,
+          "sentPerSecond": 888.4941666666666
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "server.queueLimit": 1000
+          },
+          "seeds": 10,
+          "amplification": 2.156672394511557,
+          "peakLoadFactor": 8.270717632892575,
+          "recoveryTime": 11100,
+          "recoveredRuns": 10,
+          "completedPct": 87.4797266271202,
+          "abandonedPct": 12.456971059248483,
+          "p50": 63.52170968283565,
+          "p99": 9624.711022532561,
+          "wastedWorkPct": 0.9577040457196102,
+          "sentPerSecond": 863.0933333333335
+        },
+        {
+          "label": "decorrelated jitter 100 ms, cap 30 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "decorrelated-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "server.queueLimit": 1000
+          },
+          "seeds": 10,
+          "amplification": 2.1274849969554213,
+          "peakLoadFactor": 8.02260847598016,
+          "recoveryTime": 14600,
+          "recoveredRuns": 10,
+          "completedPct": 88.78260593592586,
+          "abandonedPct": 11.16471159218365,
+          "p50": 70.22744853167751,
+          "p99": 19682.981537668304,
+          "wastedWorkPct": 1.7801283490204345,
+          "sentPerSecond": 851.2816666666665
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "title": "Honoring Retry-After at 1.3x the rate limit (steady state)",
+      "base": {
+        "clients": 200,
+        "jobsPerSecond": 390,
+        "client": {
+          "policy": {
+            "kind": "exponential",
+            "base": 100,
+            "cap": 30000
+          },
+          "maxAttempts": 8,
+          "honorRetryAfter": false,
+          "retryBudget": null,
+          "timeout": 2000
+        },
+        "server": {
+          "concurrency": 100,
+          "serviceTime": 20,
+          "queueLimit": 2000,
+          "rateLimit": {
+            "perSecond": 300,
+            "burst": 300
+          },
+          "retryAfter": 1000,
+          "outage": null
+        },
+        "duration": 900000,
+        "bucket": 1000,
+        "seed": 1
+      },
+      "rows": [
+        {
+          "label": "exponential 100 ms, cap 30 s, Retry-After 1 s ignored",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": false,
+            "server.retryAfter": 1000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1409.7998333333333,
+          "rateLimitedPerSecond": 1109.7993333333334,
+          "completedPerSecond": 299.99916666666667,
+          "abandonedPerSecond": 90.13816666666666,
+          "p50": 58.12427230697358,
+          "p99": 12718.43063264088
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s, Retry-After 1 s honored",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": true,
+            "server.retryAfter": 1000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1428.2508333333333,
+          "rateLimitedPerSecond": 1128.2506666666668,
+          "completedPerSecond": 299.9990000000001,
+          "abandonedPerSecond": 89.95666666666668,
+          "p50": 53.95407175588771,
+          "p99": 15222.08851819437
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s, Retry-After 1 s ignored",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": false,
+            "server.retryAfter": 1000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1791.1830000000002,
+          "rateLimitedPerSecond": 1491.1831666666667,
+          "completedPerSecond": 300.00266666666664,
+          "abandonedPerSecond": 89.94433333333333,
+          "p50": 188.09012033590116,
+          "p99": 8624.648617980973
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s, Retry-After 1 s honored",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": true,
+            "server.retryAfter": 1000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1776.4911666666667,
+          "rateLimitedPerSecond": 1476.4911666666667,
+          "completedPerSecond": 299.9990000000001,
+          "abandonedPerSecond": 89.83500000000001,
+          "p50": 1048.212409232458,
+          "p99": 12792.033895012637
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s, Retry-After 10 s ignored",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": false,
+            "server.retryAfter": 10000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1409.7998333333333,
+          "rateLimitedPerSecond": 1109.7993333333334,
+          "completedPerSecond": 299.99916666666667,
+          "abandonedPerSecond": 90.13816666666666,
+          "p50": 58.12427230697358,
+          "p99": 12718.43063264088
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s, Retry-After 10 s honored",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": true,
+            "server.retryAfter": 10000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1379.1621666666667,
+          "rateLimitedPerSecond": 1079.1623333333332,
+          "completedPerSecond": 300.00166666666667,
+          "abandonedPerSecond": 90.01766666666667,
+          "p50": 43.54966467894847,
+          "p99": 70018.2563892811
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s, Retry-After 10 s ignored",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": false,
+            "server.retryAfter": 10000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1791.1830000000002,
+          "rateLimitedPerSecond": 1491.1831666666667,
+          "completedPerSecond": 300.00266666666664,
+          "abandonedPerSecond": 89.94433333333333,
+          "p50": 188.09012033590116,
+          "p99": 8624.648617980973
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s, Retry-After 10 s honored",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.honorRetryAfter": true,
+            "server.retryAfter": 10000
+          },
+          "seeds": 10,
+          "sentPerSecond": 1379.8049999999998,
+          "rateLimitedPerSecond": 1079.8048333333331,
+          "completedPerSecond": 299.9988333333333,
+          "abandonedPerSecond": 90.14466666666667,
+          "p50": 43.4750178768998,
+          "p99": 70017.94330341392
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "title": "Retry budget (10%) vs none, outage scenario",
+      "base": {
+        "clients": 200,
+        "jobsPerSecond": 400,
+        "client": {
+          "policy": {
+            "kind": "exponential",
+            "base": 100,
+            "cap": 30000
+          },
+          "maxAttempts": 8,
+          "honorRetryAfter": false,
+          "retryBudget": null,
+          "timeout": 2000
+        },
+        "server": {
+          "concurrency": 40,
+          "serviceTime": 70,
+          "queueLimit": 2000,
+          "rateLimit": null,
+          "retryAfter": 1000,
+          "outage": {
+            "start": 30000,
+            "duration": 20000
+          }
+        },
+        "duration": 120000,
+        "bucket": 1000,
+        "seed": 1
+      },
+      "rows": [
+        {
+          "label": "immediate, no budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "immediate"
+            },
+            "client.retryBudget": null
+          },
+          "seeds": 10,
+          "amplification": 2.162890618091502,
+          "peakLoadFactor": 8.69998343009512,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 865.9466666666665
+        },
+        {
+          "label": "immediate, 10% budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "immediate"
+            },
+            "client.retryBudget": 0.1
+          },
+          "seeds": 10,
+          "amplification": 1.0169239376299444,
+          "peakLoadFactor": 2.027555778319933,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 407.13499999999993
+        },
+        {
+          "label": "fixed 1 s, no budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "fixed",
+              "base": 1000
+            },
+            "client.retryBudget": null
+          },
+          "seeds": 10,
+          "amplification": 5.823993692650024,
+          "peakLoadFactor": 8.982644760062076,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 27.98053015664853,
+          "abandonedPct": 63.78049726749278,
+          "p50": 57.18539808528517,
+          "p99": 7726.936550458549,
+          "wastedWorkPct": 74.25368650805105,
+          "sentPerSecond": 2330.7383333333337
+        },
+        {
+          "label": "fixed 1 s, 10% budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "fixed",
+              "base": 1000
+            },
+            "client.retryBudget": 0.1
+          },
+          "seeds": 10,
+          "amplification": 1.0169067031546404,
+          "peakLoadFactor": 1.979206096155583,
+          "recoveryTime": 100,
+          "recoveredRuns": 10,
+          "completedPct": 83.34790507299006,
+          "abandonedPct": 16.596554977807134,
+          "p50": 48.720135133168654,
+          "p99": 323.40682983956293,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 407.4966666666666
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s, no budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.retryBudget": null
+          },
+          "seeds": 10,
+          "amplification": 5.862659138379746,
+          "peakLoadFactor": 8.45769758629493,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.206450451433945,
+          "abandonedPct": 58.809698688860394,
+          "p50": 57.803871765775924,
+          "p99": 13777.579392726333,
+          "wastedWorkPct": 74.08074378968608,
+          "sentPerSecond": 2345.858333333333
+        },
+        {
+          "label": "exponential 100 ms, cap 30 s, 10% budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.retryBudget": 0.1
+          },
+          "seeds": 10,
+          "amplification": 1.0169218546003862,
+          "peakLoadFactor": 2.026310741555646,
+          "recoveryTime": 200,
+          "recoveredRuns": 10,
+          "completedPct": 83.33209415754204,
+          "abandonedPct": 16.612723115592882,
+          "p50": 48.76585451465339,
+          "p99": 323.04716491008475,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 407.1341666666666
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s, no budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.retryBudget": null
+          },
+          "seeds": 10,
+          "amplification": 5.954858312377869,
+          "peakLoadFactor": 8.775494204261523,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.681574386964975,
+          "abandonedPct": 63.68676075579892,
+          "p50": 59.33864854866939,
+          "p99": 8753.300261922488,
+          "wastedWorkPct": 73.66737007303198,
+          "sentPerSecond": 2383.6450000000004
+        },
+        {
+          "label": "full jitter 100 ms, cap 30 s, 10% budget",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.retryBudget": 0.1
+          },
+          "seeds": 10,
+          "amplification": 1.0169589733727469,
+          "peakLoadFactor": 2.0207892168074957,
+          "recoveryTime": 300,
+          "recoveredRuns": 10,
+          "completedPct": 83.31898849780819,
+          "abandonedPct": 16.62357647271445,
+          "p50": 48.66969158210509,
+          "p99": 324.168948366066,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 407.1141666666666
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "title": "Client timeout vs queueing delay, outage scenario",
+      "base": {
+        "clients": 200,
+        "jobsPerSecond": 400,
+        "client": {
+          "policy": {
+            "kind": "exponential",
+            "base": 100,
+            "cap": 30000
+          },
+          "maxAttempts": 8,
+          "honorRetryAfter": false,
+          "retryBudget": null,
+          "timeout": 2000
+        },
+        "server": {
+          "concurrency": 40,
+          "serviceTime": 70,
+          "queueLimit": 2000,
+          "rateLimit": null,
+          "retryAfter": 1000,
+          "outage": {
+            "start": 30000,
+            "duration": 20000
+          }
+        },
+        "duration": 120000,
+        "bucket": 1000,
+        "seed": 1
+      },
+      "rows": [
+        {
+          "label": "full jitter, timeout 1 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.timeout": 1000
+          },
+          "seeds": 10,
+          "amplification": 6.052741132068647,
+          "peakLoadFactor": 8.867271618738615,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 26.64466975982453,
+          "abandonedPct": 66.89271040275005,
+          "p50": 53.0043494057342,
+          "p99": 4899.129856850434,
+          "wastedWorkPct": 75.490819261029,
+          "sentPerSecond": 2422.5433333333335
+        },
+        {
+          "label": "full jitter, timeout 2 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.timeout": 2000
+          },
+          "seeds": 10,
+          "amplification": 5.954858312377869,
+          "peakLoadFactor": 8.775494204261523,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.681574386964975,
+          "abandonedPct": 63.68676075579892,
+          "p50": 59.33864854866939,
+          "p99": 8753.300261922488,
+          "wastedWorkPct": 73.66737007303198,
+          "sentPerSecond": 2383.6450000000004
+        },
+        {
+          "label": "full jitter, timeout 5 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "full-jitter",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.timeout": 5000
+          },
+          "seeds": 10,
+          "amplification": 2.114613331724557,
+          "peakLoadFactor": 8.270717632892575,
+          "recoveryTime": 13000,
+          "recoveredRuns": 10,
+          "completedPct": 88.61068577391704,
+          "abandonedPct": 11.337904440806748,
+          "p50": 68.07171707306152,
+          "p99": 10893.07220315603,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 846.2758333333334
+        },
+        {
+          "label": "exponential, timeout 1 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.timeout": 1000
+          },
+          "seeds": 10,
+          "amplification": 5.948096912631709,
+          "peakLoadFactor": 8.60750460966906,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 26.568386450680684,
+          "abandonedPct": 61.654485216855754,
+          "p50": 52.73751761479625,
+          "p99": 7039.2104276908385,
+          "wastedWorkPct": 75.57689618135036,
+          "sentPerSecond": 2380.041666666667
+        },
+        {
+          "label": "exponential, timeout 2 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.timeout": 2000
+          },
+          "seeds": 10,
+          "amplification": 5.862659138379746,
+          "peakLoadFactor": 8.45769758629493,
+          "recoveryTime": null,
+          "recoveredRuns": 0,
+          "completedPct": 28.206450451433945,
+          "abandonedPct": 58.809698688860394,
+          "p50": 57.803871765775924,
+          "p99": 13777.579392726333,
+          "wastedWorkPct": 74.08074378968608,
+          "sentPerSecond": 2345.858333333333
+        },
+        {
+          "label": "exponential, timeout 5 s",
+          "overrides": {
+            "client.policy": {
+              "kind": "exponential",
+              "base": 100,
+              "cap": 30000
+            },
+            "client.timeout": 5000
+          },
+          "seeds": 10,
+          "amplification": 2.1419253943432404,
+          "peakLoadFactor": 8.146467346766753,
+          "recoveryTime": 19600,
+          "recoveredRuns": 10,
+          "completedPct": 91.16918408831715,
+          "abandonedPct": 8.771625102119021,
+          "p50": 82.65063500592456,
+          "p99": 16277.818393819809,
+          "wastedWorkPct": 0,
+          "sentPerSecond": 856.1008333333333
+        }
+      ]
+    }
+  ]
+}
